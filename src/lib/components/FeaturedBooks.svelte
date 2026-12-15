@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { packtQuant } from '$lib/packt';
  const books = [
   { title: 'Building Tauri 2 Desktop Apps with AI, from Start to Finish', original: 'AI와 끝까지 완성하는 Tauri 2 데스크톱 앱', detail: 'AI-assisted desktop development: requirements, implementation, verification, and release.', href: 'https://wikidocs.net/book/21320', access: 'Free selected chapters' },
   { title: 'AI Built the Trading System. Who Checks It?', original: 'AI가 만든 자동매매, 검증은 누가 할까?', detail: 'Reviewing data, backtest accounting, and the assumptions in an AI-assisted Python trading system.', href: 'https://wikidocs.net/book/21322', access: 'Free selected chapters' },
@@ -8,7 +9,8 @@
 <section class="max-w-5xl mx-auto px-6 py-16 border-t border-border">
  <p class="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">Writing from practice · Korean books</p>
  <h2 class="text-3xl font-semibold mb-7">Build, verify, explain.</h2>
- <p class="text-sm text-muted-foreground mb-6">English title translations are shown below. These links open the Korean editions.</p>
+ <p class="text-sm text-muted-foreground mb-6">English edition · <a class="underline underline-offset-4" href={packtQuant}>AI Quant Trading with Python on Packt ↗</a></p>
+ <p class="text-sm text-muted-foreground mb-6">The following links open Korean editions.</p>
  <div class="grid md:grid-cols-3 gap-4">
   {#each books as book}
    <a href={book.href} class="block rounded-xl border border-border bg-card p-6 hover:border-foreground/40 transition-colors">

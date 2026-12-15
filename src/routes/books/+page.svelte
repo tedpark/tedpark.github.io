@@ -7,6 +7,7 @@
 </svelte:head>
 
 <script lang="ts">
+ import { packtQuant } from '$lib/packt';
 	import SiteNav from '$lib/components/SiteNav.svelte';
 	import FeaturedBooks from '$lib/components/FeaturedBooks.svelte';
 
@@ -25,11 +26,6 @@
 			en: 'https://4273091654334.gumroad.com/l/tauri2-en',
 			ja: 'https://4273091654334.gumroad.com/l/tauri2-ja'
 		},
-		quant: {
-			ko: 'https://4273091654334.gumroad.com/l/stock-trading-ai-ko',
-			en: 'https://4273091654334.gumroad.com/l/stock-trading-ai-en',
-			ja: 'https://4273091654334.gumroad.com/l/stock-trading-ai-ja'
-		}
 	};
 
 	// ─── Book data ───────────────────────────────────────────────────────────
@@ -74,36 +70,13 @@
 				'DuckDB local storage and MongoDB integration patterns'
 			]
 		},
-		{
-			id: 'quant',
-			tag: 'Python · HMM · SAC RL · IBKR · FastAPI',
-			titleHtml: 'Agentic Quant<br /><span style="opacity:0.4">Trading with Python</span>',
-			subtitle: 'HMM Regime Detection · SAC / QR-DQN · Statistical Arbitrage',
-			desc: 'A production-style financial ML/RL systems book covering research and implementation patterns: HMM regime classification, Kalman spread modeling, SAC and QR-DQN agents, CVaR-aware risk control, FastAPI serving, MLflow tracking, and Rust TUI monitoring.',
-			chapters: 27,
-			gradient: 'from-blue-500/10 via-transparent to-transparent',
-			borderHover: 'hover:border-blue-500/40',
-			tagColor: 'text-blue-400',
-			price: { ko: '₩28,000', en: '$22', ja: '¥3,200' },
-			lsKey: 'quant',
-			sample: '/sample/quant-en-sample.pdf',
-			cover: '/covers/quant-en-cover.jpg',
-			highlights: [
-				'HMM regime detection and strategy routing',
-				'SAC reinforcement learning for position sizing',
-				'QR-DQN quantiles, CVaR-style tail risk, and exposure control',
-				'DuckDB feature store and Optuna hyperparameter search',
-				'FastAPI, MongoDB / Beanie, Redis, and MLflow-style serving patterns',
-				'IBKR integration concepts and Rust TUI monitoring architecture'
-			]
-		}
 	];
 
 	const steps = [
 		{
 			step: '01',
 			title: 'Choose & Buy',
-			desc: 'Choose the English, Korean, or Japanese edition and complete checkout through Gumroad.'
+			desc: 'Choose a Tauri edition or the Korean trading book on Gumroad. For the English trading book, visit Packt.'
 		},
 		{
 			step: '02',
@@ -122,12 +95,12 @@
 	<SiteNav label="Books" />
 
 	<div class="pt-20"><FeaturedBooks /></div>
-	<p class="max-w-5xl mx-auto px-6 text-sm text-muted-foreground">Current Korean titles and reading links above were reviewed October 7, 2026. Earlier PDF editions and language samples are listed below; chapter counts and titles can differ by edition.</p>
+	<p class="max-w-5xl mx-auto px-6 text-sm text-muted-foreground">The English edition of AI Quant Trading with Python is listed by Packt. Choose a Korean reading link above or see the editions below.</p>
 
 	<!-- ═══ Hero ═══ -->
 	<section class="max-w-5xl mx-auto px-6 pt-16 pb-20">
 		<p class="text-[11px] font-mono text-muted-foreground tracking-[0.3em] uppercase mb-6">
-			Technical Books · PDF · English First · Korean and Japanese Editions Available
+			Technical books · Packt and Gumroad
 		</p>
 
 		<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
@@ -144,7 +117,7 @@
 		<!-- Language selector -->
 		<div class="flex items-center gap-3 mb-8">
 			<span class="text-[10px] font-mono text-muted-foreground/50 tracking-[0.3em] uppercase">
-				Edition focus
+				Tauri edition
 			</span>
 			<div class="flex gap-1">
 				{#each langs as lang}
@@ -165,11 +138,7 @@
 		<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono text-muted-foreground">
 			<span>2 Books</span>
 			<span class="text-border/80">·</span>
-			<span>English · Korean · Japanese</span>
-			<span class="text-border/80">·</span>
-			<span>PDF · Instant Download</span>
-			<span class="text-border/80">·</span>
-			<span>Lifetime Updates</span>
+			<span>Languages and formats vary by title</span>
 		</div>
 	</section>
 
@@ -275,6 +244,19 @@
 			</div>
 		</section>
 	{/each}
+ <section id="quant" class="max-w-5xl mx-auto px-6 pb-24">
+  <div class="rounded-xl border border-border bg-card p-8 md:p-12">
+   <p class="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">02 — Packt · Python</p>
+   <h2 class="text-3xl font-semibold mb-4">AI Quant Trading with Python</h2>
+   <p class="max-w-2xl text-muted-foreground mb-6">Learn to check AI-generated trading code for look-ahead bias, missing costs, and errors in backtest accounting. Explore regime detection, pairs trading, reinforcement learning, and risk controls.</p>
+   <div class="flex flex-wrap gap-3">
+    <a href={packtQuant} class="rounded-lg bg-foreground text-background px-5 py-3 font-semibold">View English edition on Packt ↗</a>
+    <a href="https://4273091654334.gumroad.com/l/stock-trading-ai-ko" class="rounded-lg border border-border px-5 py-3">Korean edition ↗</a>
+    <a href="https://github.com/tedpark/stock-trading-ai-examples" class="rounded-lg border border-border px-5 py-3">Code examples ↗</a>
+   </div>
+  </div>
+ </section>
+
 
 	<!-- ═══ Purchase Flow ═══ -->
 	<section>
@@ -283,7 +265,7 @@
 				<span
 					class="text-[10px] font-mono text-muted-foreground/50 tracking-[0.35em] uppercase whitespace-nowrap"
 				>
-					03 — Purchase Flow
+					03 — Gumroad purchases
 				</span>
 				<div class="h-px flex-1 bg-white/[0.06]"></div>
 			</div>
@@ -307,7 +289,7 @@
 			<div class="mt-8 flex items-center gap-3 text-[11px] font-mono text-muted-foreground/50">
 				<span>↗</span>
 				<span>
-					Powered by Gumroad — secure checkout, instant PDF delivery, and hosted product updates
+					For Packt formats, pricing, and availability, see the publisher’s page.
 				</span>
 			</div>
 		</div>
