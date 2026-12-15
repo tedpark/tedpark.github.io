@@ -7,7 +7,7 @@
 </svelte:head>
 
 <script lang="ts">
- import { packtQuant } from '$lib/packt';
+ import QuantEditions from '$lib/components/QuantEditions.svelte';
 	import SiteNav from '$lib/components/SiteNav.svelte';
 	import FeaturedBooks from '$lib/components/FeaturedBooks.svelte';
 
@@ -76,7 +76,7 @@
 		{
 			step: '01',
 			title: 'Choose & Buy',
-			desc: 'Choose a Tauri edition or the Korean trading book on Gumroad. For the English trading book, visit Packt.'
+			desc: 'Choose a Tauri edition or the Korean trading book on Gumroad. For the English trading book, visit Amazon or Packt.'
 		},
 		{
 			step: '02',
@@ -94,8 +94,8 @@
 <div class="min-h-screen">
 	<SiteNav label="Books" />
 
-	<div class="pt-20"><FeaturedBooks /></div>
-	<p class="max-w-5xl mx-auto px-6 text-sm text-muted-foreground">The English edition of AI Quant Trading with Python is listed by Packt. Choose a Korean reading link above or see the editions below.</p>
+	<div class="pt-20"><FeaturedBooks showEnglish={false} /></div>
+	<p class="max-w-5xl mx-auto px-6 text-sm text-muted-foreground">Find the English edition of <a class="underline" href="#quant">AI Quant Trading with Python on Amazon and Packt</a> below.</p>
 
 	<!-- ═══ Hero ═══ -->
 	<section class="max-w-5xl mx-auto px-6 pt-16 pb-20">
@@ -249,8 +249,8 @@
    <p class="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">02 — Packt · Python</p>
    <h2 class="text-3xl font-semibold mb-4">AI Quant Trading with Python</h2>
    <p class="max-w-2xl text-muted-foreground mb-6">Learn to check AI-generated trading code for look-ahead bias, missing costs, and errors in backtest accounting. Explore regime detection, pairs trading, reinforcement learning, and risk controls.</p>
-   <div class="flex flex-wrap gap-3">
-    <a href={packtQuant} class="rounded-lg bg-foreground text-background px-5 py-3 font-semibold">View English edition on Packt ↗</a>
+   <QuantEditions />
+   <div class="mt-5 flex flex-wrap gap-3">
     <a href="https://4273091654334.gumroad.com/l/stock-trading-ai-ko" class="rounded-lg border border-border px-5 py-3">Korean edition ↗</a>
     <a href="https://github.com/tedpark/stock-trading-ai-examples" class="rounded-lg border border-border px-5 py-3">Code examples ↗</a>
    </div>
